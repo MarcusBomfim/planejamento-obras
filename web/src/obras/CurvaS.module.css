@@ -1,76 +1,59 @@
+/*
+ * A curva S numa folha: o planejado no tracejado do lápis, o agregado no
+ * grafite e o custo real na caneta azul — a única cor do gráfico, porque é o
+ * que já saiu do caixa. Cada linha tem a sigla escrita no fim.
+ */
 .figura {
   margin: 0;
   padding: 1.25rem 1.25rem 0.5rem;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
+  background: var(--papel);
 }
 
 .legenda {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  align-items: center;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
   justify-content: space-between;
   margin-bottom: 1rem;
 }
 
 .titulo {
-  font-size: 1.05rem;
+  font-size: 1.5rem;
+  font-stretch: var(--estreita);
   font-weight: 600;
+  line-height: 1.1;
 }
 
 .legenda ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem 1.5rem;
   margin: 0;
   padding: 0;
-  color: var(--texto-suave);
+  color: var(--lapis);
   list-style: none;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
-/* Cada série num rótulo, com o traço da linha antes da palavra. */
+/* Cada série com o traço da linha antes do nome; o nome fica no lápis, só o traço leva a cor. */
 .legenda li {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   align-items: center;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
-  background: var(--superficie-2);
 }
 
 .legenda li::before {
-  width: 1.1rem;
+  width: 1.5rem;
   height: 0;
-  border-top: 3px solid currentcolor;
+  border-top: 2px solid var(--cor-da-serie);
   content: '';
 }
 
 .legenda li.valorPlanejado::before {
   border-top-style: dashed;
-}
-
-/* O rótulo da série no texto suave; só o traço leva a cor. */
-.legenda li.valorPlanejado,
-.legenda li.valorAgregado,
-.legenda li.custoReal {
-  color: var(--texto-suave);
-}
-
-.legenda li.valorPlanejado::before {
-  border-top-color: var(--planejado);
-}
-
-.legenda li.valorAgregado::before {
-  border-top-color: var(--agregado);
-}
-
-.legenda li.custoReal::before {
-  border-top-color: var(--real);
 }
 
 .grafico {
@@ -80,15 +63,13 @@
 }
 
 .grade {
-  stroke: var(--borda);
-  stroke-dasharray: 3 4;
+  stroke: var(--risco);
 }
 
 .valor,
 .mes {
-  fill: var(--texto-suave);
-  font-family: var(--fonte-mono);
-  font-size: 11px;
+  fill: var(--lapis);
+  font-size: 12px;
 }
 
 .valor {
@@ -100,39 +81,44 @@
   text-anchor: middle;
 }
 
-/* A última medição, a linha âmbar que separa o medido do que ainda é plano. */
+/* A última medição: o risco que separa o medido do que ainda é plano. */
 .medicao line {
-  stroke: var(--acao);
-  stroke-dasharray: 4 4;
-  stroke-width: 1.5;
+  stroke: var(--grafite);
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
 }
 
 .medicao text {
-  fill: var(--destaque);
-  font-family: var(--fonte-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   dominant-baseline: hanging;
+  fill: var(--grafite);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .linha {
   fill: none;
-  stroke: currentcolor;
+  stroke: var(--cor-da-serie);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2.5;
-}
-
-.ponto {
-  fill: var(--superficie);
-  stroke: currentcolor;
   stroke-width: 2;
 }
 
+.ponto {
+  fill: var(--papel);
+  stroke: var(--cor-da-serie);
+  stroke-width: 2;
+}
+
+/* A sigla no fim da linha, no grafite: o texto não leva a cor da série. */
+.sigla {
+  dominant-baseline: middle;
+  fill: var(--grafite);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .valorPlanejado {
-  color: var(--planejado);
+  --cor-da-serie: var(--planejado);
 }
 
 .valorPlanejado .linha {
@@ -140,16 +126,16 @@
 }
 
 .valorAgregado {
-  color: var(--agregado);
+  --cor-da-serie: var(--agregado);
 }
 
 .custoReal {
-  color: var(--real);
+  --cor-da-serie: var(--real);
 }
 
 .tabela {
   margin-top: 1rem;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .tabela tbody tr:last-child > * {

@@ -6,10 +6,9 @@ import { entradasDoMenu } from './modulos';
 import estilos from './Moldura.module.css';
 
 /**
- * O que toda tela tem em volta, num menu escuro à esquerda, como nas
- * ferramentas de obra: a marca, as áreas — cada uma com o ícone e a palavra
- * — e, no pé, quem entrou. Sem sessão, manda para a entrada — e volta para
- * cá depois.
+ * O que toda tela tem em volta, numa faixa no alto: a marca, as áreas e quem
+ * entrou. A faixa é baixa para sobrar altura ao painel e largura ao Gantt.
+ * Sem sessão, manda para a entrada — e volta para cá depois.
  */
 export function Moldura() {
   const { sessao, sair } = useSessao();
@@ -21,7 +20,7 @@ export function Moldura() {
 
   return (
     <div className={estilos.moldura}>
-      <header className={estilos.lateral}>
+      <header className={estilos.topo}>
         <Link to="/" className={estilos.marca}>
           <span className={estilos.simbolo}>
             <Icone nome="marca" />
@@ -34,7 +33,6 @@ export function Moldura() {
             {entradasDoMenu().map((entrada) => (
               <li key={entrada.caminho}>
                 <NavLink to={entrada.caminho} end={entrada.caminho === '/'}>
-                  {entrada.icone && <Icone nome={entrada.icone} />}
                   {entrada.rotulo}
                 </NavLink>
               </li>
@@ -50,12 +48,11 @@ export function Moldura() {
           </p>
           <button
             type="button"
-            className={estilos.sair}
+            className={`secundario ${estilos.sair ?? ''}`}
             onClick={() => {
               sair();
             }}
           >
-            <Icone nome="sair" />
             Sair
           </button>
         </div>

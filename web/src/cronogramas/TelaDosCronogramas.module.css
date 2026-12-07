@@ -1,64 +1,50 @@
+/* Os cronogramas numa folha, um por linha, separados pelo risco. */
 .lista {
-  display: grid;
-  gap: 0.6rem;
   max-width: 56rem;
   margin: 0;
   padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--risco-forte);
+  border-radius: var(--raio);
+  background: var(--papel);
   list-style: none;
 }
 
 .lista li {
   position: relative;
   display: flex;
-  gap: 0.9rem;
+  gap: 1rem;
   align-items: center;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+  padding: 1rem 1.25rem;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--risco);
 }
 
 .lista li:hover {
-  border-color: var(--borda-forte);
-  box-shadow: var(--sombra-elevada);
-}
-
-.simbolo {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: var(--raio-pequeno);
-  background: var(--destaque-fundo);
-  color: var(--destaque);
+  background: var(--papel-2);
 }
 
 .dados {
   display: grid;
   flex: 1;
+  gap: 0.15rem;
   min-width: 0;
 }
 
 .link {
-  color: var(--texto);
+  font-size: 1.25rem;
+  font-stretch: var(--estreita);
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-}
-
-.link:hover {
-  color: var(--destaque);
 }
 
 /* A linha inteira clicável, sem que o link leve a linha toda como nome. */
 .link::after {
   position: absolute;
   inset: 0;
-  border-radius: var(--raio);
   content: '';
 }
 
@@ -67,32 +53,32 @@
 }
 
 .link:focus-visible::after {
-  outline: 2px solid var(--foco);
-  outline-offset: 2px;
+  outline: 2px solid var(--caneta);
+  outline-offset: -2px;
+}
+
+.lista li:hover .link {
+  text-decoration: underline;
 }
 
 .versao {
-  color: var(--texto-suave);
-  font-family: var(--fonte-mono);
-  font-size: 0.78rem;
+  color: var(--lapis);
+  font-size: 0.8125rem;
 }
 
 .seta {
   flex: none;
-  color: var(--texto-suave);
-  transition: transform 0.15s;
+  color: var(--lapis);
 }
 
 .lista li:hover .seta {
-  color: var(--destaque);
-  transform: translateX(2px);
+  color: var(--grafite);
 }
 
 .vazio {
-  padding: 2.5rem 2rem;
-  border: 1px dashed var(--borda-forte);
+  max-width: 44rem;
+  padding: 2rem;
+  border: 1px dashed var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  color: var(--texto-suave);
-  text-align: center;
+  color: var(--lapis);
 }

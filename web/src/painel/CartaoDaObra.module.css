@@ -1,70 +1,43 @@
-/* A faixa no alto do cartão tem a cor da situação, além do selo escrito. */
-.cartao {
+/* Uma obra numa linha do quadro, nas trilhas do quadro (subgrid). */
+.obra {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0.75rem;
-  height: 100%;
-  padding: 1.15rem 1.25rem 1rem;
-  border: 1px solid var(--borda);
-  border-top: 3px solid var(--faixa);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-
-.cartao[data-situacao='Critica'] {
-  --faixa: var(--critica);
-}
-
-.cartao[data-situacao='Atencao'] {
-  --faixa: var(--atencao);
-}
-
-.cartao[data-situacao='EmDia'] {
-  --faixa: var(--em-dia);
-}
-
-.cartao[data-situacao='SemMedicao'] {
-  --faixa: var(--sem-medicao);
-}
-
-.cartao:hover {
-  border-right-color: var(--borda-forte);
-  border-bottom-color: var(--borda-forte);
-  border-left-color: var(--borda-forte);
-  box-shadow: var(--sombra-elevada);
-}
-
-.cabecalho {
-  display: flex;
-  gap: 0.75rem;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: start;
-  justify-content: space-between;
+  padding-inline: 1.25rem;
 }
 
-.cabecalho h2 {
-  margin: 0;
-  font-size: 1.05rem;
+.obra:hover {
+  background: color-mix(in srgb, var(--papel-2) 70%, transparent);
+}
+
+.identificacao,
+.situacao,
+.indices,
+.valores > div,
+.semMedicao {
+  padding-block: 1rem;
+}
+
+.identificacao h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
 }
 
 .link {
-  color: inherit;
   text-decoration: none;
 }
 
 .link:hover {
-  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
 }
 
-/* O cartão inteiro clicável, sem que o link leve o cartão todo como nome. */
+/* A linha inteira clicável, sem que o link leve a linha toda como nome. */
 .link::after {
   position: absolute;
-  inset: -3px -1px -1px;
-  border-radius: var(--raio);
+  inset: 0;
   content: '';
 }
 
@@ -73,60 +46,92 @@
 }
 
 .link:focus-visible::after {
-  outline: 2px solid var(--foco);
-  outline-offset: 2px;
+  outline: 2px solid var(--caneta);
+  outline-offset: -2px;
 }
 
-/* A medição como numa planilha de obra: em caixa alta e na letra dos números. */
 .medicao,
-.semMedicao {
+.rodape {
   margin: 0;
-  color: var(--texto-suave);
-  font-size: 0.8rem;
 }
 
 .medicao {
-  font-family: var(--fonte-mono);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
 }
 
-.indicadores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
+.rodape {
+  color: var(--lapis);
+  font-size: 0.75rem;
+}
+
+.situacao {
+  padding-top: 1.05rem;
+}
+
+/* A escala ocupa a linha de alto a baixo: as faixas e o prumo emendam com os da linha de cima. */
+.escala {
   align-content: start;
+  align-self: stretch;
+  padding-block: 1rem;
+}
+
+.indices,
+.valores {
   margin: 0;
 }
 
-/* O nome e o valor em duas linhas da grade: o nome que quebra não desalinha o valor do lado. */
-.indicadores > div {
+/* Prazo e custo, cada um na altura do seu trilho na escala ao lado. */
+.indices > div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.75rem;
+}
+
+.indices dt {
+  color: var(--lapis);
+  font-size: 0.8125rem;
+}
+
+.indices dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.valores {
   display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0.1rem;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
 }
 
-.indicadores dt {
-  color: var(--texto-suave);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+.valores > div {
+  text-align: right;
 }
 
-.indicadores dd {
-  margin: 0;
-  font-family: var(--fonte-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
+/* Os nomes da estimativa e da variação estão na linha de títulos; aqui, só para o leitor de tela. */
+.valores dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* Os índices, que é o que se olha primeiro, grandes e com a régua embaixo. */
-.indice dd {
-  font-size: 1.6rem;
-  line-height: 1.15;
+.valores dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.75rem;
+  white-space: nowrap;
+}
+
+.semMedicao {
+  grid-column: span 3;
+  margin: 0;
+  color: var(--lapis);
+  line-height: 1.75rem;
 }
 
 .EmDia {
@@ -141,12 +146,98 @@
   color: var(--critica);
 }
 
-/* No pé do cartão, mesmo sem medição e sem os índices no meio. */
-.rodape {
-  align-self: end;
-  margin: 0;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--borda);
-  color: var(--texto-suave);
-  font-size: 0.75rem;
+/*
+ * Na tela estreita, cada obra é um bloco: o nome e a situação em cima, a
+ * escala com os índices no meio e, embaixo, a estimativa e a variação, já
+ * com os nomes.
+ */
+@media (width < 68rem) {
+  .obra {
+    grid-template-areas:
+      'identificacao situacao'
+      'escala indices'
+      'valores valores';
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.25rem;
+    padding: 0.25rem 1rem 1rem;
+    border: 1px solid var(--risco-forte);
+    border-radius: var(--raio);
+    background: var(--papel);
+  }
+
+  .link::after {
+    border-radius: var(--raio);
+  }
+
+  .identificacao {
+    grid-area: identificacao;
+    padding-bottom: 0.75rem;
+  }
+
+  .situacao {
+    grid-area: situacao;
+  }
+
+  .escala {
+    grid-area: escala;
+    padding-block: 0.25rem;
+  }
+
+  .indices {
+    grid-area: indices;
+    min-width: 6.5rem;
+    padding-block: 0.25rem;
+  }
+
+  .valores {
+    display: grid;
+    grid-area: valores;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--risco);
+  }
+
+  .valores > div {
+    padding-block: 0.75rem 0;
+    text-align: left;
+  }
+
+  .valores dt {
+    position: static;
+    width: auto;
+    height: auto;
+    color: var(--lapis);
+    font-size: 0.8125rem;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .semMedicao {
+    grid-column: 1 / -1;
+    padding-block: 0.25rem 0;
+  }
+}
+
+/* No celular, a situação desce para baixo do nome; a escala e os índices continuam lado a lado, alinhados. */
+@media (width < 30rem) {
+  .obra {
+    grid-template-areas:
+      'identificacao identificacao'
+      'situacao situacao'
+      'escala indices'
+      'valores valores';
+  }
+
+  .identificacao {
+    padding-bottom: 0.5rem;
+  }
+
+  .situacao {
+    padding-block: 0 0.75rem;
+  }
+
+  .indices {
+    min-width: 5.5rem;
+  }
 }

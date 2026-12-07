@@ -22,8 +22,8 @@ describe('a obra', () => {
     // O nome do indicador também está na legenda e na tabela da curva: o do cartão é o termo da lista.
     const indicador = (nome: string) =>
       screen.getAllByText(nome).find((elemento) => elemento.tagName === 'DT')?.nextElementSibling;
-    expect(indicador('IDP — desempenho de prazo')).toHaveTextContent('0,74');
-    expect(indicador('IDC — desempenho de custo')).toHaveTextContent('0,96');
+    expect(indicador('Desempenho de prazo (IDP)')).toHaveTextContent('0,74');
+    expect(indicador('Desempenho de custo (IDC)')).toHaveTextContent('0,96');
     expect(indicador('Prazo agregado')).toHaveTextContent('1,61 meses de 2 decorridos');
     expect(indicador('Duração estimada')).toHaveTextContent('4,96 meses de 4 planejados');
     expect(indicador('Valor planejado (VP)')).toHaveTextContent('R$ 563.875,75');

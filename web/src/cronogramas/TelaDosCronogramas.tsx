@@ -29,9 +29,6 @@ export function TelaDosCronogramas() {
           <ul className={estilos.lista}>
             {cronogramas.data.map((cronograma) => (
               <li key={cronograma.id}>
-                <span className={estilos.simbolo}>
-                  <Icone nome="cronogramas" />
-                </span>
                 <span className={estilos.dados}>
                   <Link to={`/cronogramas/${cronograma.id}`} className={estilos.link}>
                     {cronograma.nome}

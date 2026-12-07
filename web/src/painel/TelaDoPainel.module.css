@@ -6,98 +6,184 @@
   justify-content: space-between;
 }
 
-/* O painel se atualiza sozinho: o ponto verde diz que ele está acompanhando. */
+.cabecalho .subtitulo {
+  margin-bottom: 1.25rem;
+}
+
+/* O painel se atualiza sozinho, e diz isso no canto. */
 .aoVivo {
-  display: inline-flex;
   flex: none;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 0.4rem 0 1.25rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
-  background: var(--superficie);
-  color: var(--texto-suave);
-  font-size: 0.78rem;
+  margin: 0.9rem 0 0;
+  color: var(--lapis);
+  font-size: 0.8125rem;
 }
 
-.aoVivo::before {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--em-dia);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--em-dia) 20%, transparent);
-  content: '';
-}
-
-/*
- * As placas da situação: quantas obras em cada uma, com a faixa da cor à
- * esquerda. Elas dividem a linha toda entre si; no celular, duas por linha.
- */
+/* Quantas obras em cada situação, numa linha, com a forma de cada uma antes do número. */
 .resumo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
 }
 
 .resumo li {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--borda);
-  border-left: 4px solid var(--faixa);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  color: var(--texto-suave);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  color: var(--lapis);
+}
+
+.resumo li::before {
+  align-self: center;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--cor);
+  content: '';
 }
 
 .resumo strong {
-  color: var(--faixa);
-  font-family: var(--fonte-mono);
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  color: var(--grafite);
+  font-size: 1.5rem;
+  font-stretch: var(--estreita);
+  font-weight: 650;
+  line-height: 1;
 }
 
 .resumo [data-situacao='Critica'] {
-  --faixa: var(--critica);
+  --cor: var(--critica);
 }
 
 .resumo [data-situacao='Atencao'] {
-  --faixa: var(--atencao);
+  --cor: var(--atencao);
+}
+
+.resumo [data-situacao='Atencao']::before {
+  width: 0.75rem;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .resumo [data-situacao='EmDia'] {
-  --faixa: var(--em-dia);
+  --cor: var(--em-dia);
 }
 
-.resumo [data-situacao='SemMedicao'] {
-  --faixa: var(--sem-medicao);
+.resumo [data-situacao='EmDia']::before {
+  border-radius: 50%;
+}
+
+.resumo [data-situacao='SemMedicao']::before {
+  border: 2px solid var(--sem-medicao);
+  border-radius: 50%;
+}
+
+/*
+ * O quadro das obras: uma folha só, uma obra por linha, e as colunas
+ * alinhadas de cima a baixo — a linha de títulos, as obras e as escalas
+ * dividem as mesmas trilhas da grade (subgrid). Assim as faixas de crítica e
+ * de atenção viram colunas, e o prumo do 1,00 atravessa o quadro inteiro.
+ */
+.quadro {
+  display: grid;
+  grid-template-columns:
+    minmax(12rem, 1.5fr) 7.5rem minmax(14rem, 2.5fr) 5.5rem minmax(8.5rem, 0.9fr)
+    minmax(8.5rem, 0.9fr);
+  column-gap: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--risco-forte);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.titulos,
+.obras {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.titulos {
+  align-items: end;
+  padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--risco-forte);
+  background: var(--papel-2);
+  color: var(--lapis);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.titulos > span {
+  padding-block: 0.75rem 0.6rem;
+}
+
+/* Os riscos da escala no alto da coluna: 0,85, 0,95 e o 1,00 do prumo. */
+.regua {
+  align-self: stretch;
+  min-height: 2.6rem;
+}
+
+.regua :global(.numero-da-escala) {
+  bottom: 0.6rem;
 }
 
 .obras {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
-  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.obras > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.obras > li + li {
+  border-top: 1px solid var(--risco);
+}
+
 .vazio {
-  padding: 2.5rem 2rem;
-  border: 1px dashed var(--borda-forte);
+  max-width: 44rem;
+  padding: 2rem;
+  border: 1px dashed var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  color: var(--texto-suave);
-  text-align: center;
+  color: var(--lapis);
+}
+
+@media (width < 48rem) {
+  .cabecalho .subtitulo {
+    margin-bottom: 0.25rem;
+  }
+
+  .aoVivo {
+    margin: 0 0 1.25rem;
+  }
+}
+
+/* Na tela estreita, cada obra vira um bloco à parte; a linha de títulos sai, e os nomes vão para dentro de cada obra. */
+@media (width < 68rem) {
+  .quadro {
+    display: block;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .titulos {
+    display: none;
+  }
+
+  .obras {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .obras > li {
+    display: block;
+  }
+
+  .obras > li + li {
+    border-top: 0;
+  }
 }

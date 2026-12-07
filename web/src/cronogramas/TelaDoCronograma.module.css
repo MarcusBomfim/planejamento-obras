@@ -1,16 +1,16 @@
 .voltar {
-  margin: 0 0 1.25rem;
-  font-size: 0.88rem;
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
 }
 
 .voltar a {
-  color: var(--texto-suave);
-  font-weight: 500;
+  color: var(--lapis);
   text-decoration: none;
 }
 
 .voltar a:hover {
-  color: var(--destaque);
+  color: var(--grafite);
+  text-decoration: underline;
 }
 
 /* O calendário da programação, como a barra de ferramentas do Gantt. */
@@ -19,36 +19,29 @@
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
   align-items: end;
-  margin: 1.25rem 0;
+  margin: 1.25rem 0 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
+  background: var(--papel);
 }
 
 .calendario label {
   display: grid;
   gap: 0.3rem;
-  color: var(--texto-suave);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  color: var(--lapis);
+  font-size: 0.8125rem;
 }
 
 .calendario input[type='date'],
 .calendario input[type='text'] {
   height: 2.5rem;
   padding: 0 0.65rem;
-  border: 1px solid var(--borda-forte);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio-pequeno);
-  background: var(--superficie-2);
-  color: var(--texto);
-  font-family: var(--fonte-mono);
-  font-size: 0.88rem;
-  letter-spacing: normal;
-  text-transform: none;
+  background: var(--papel);
+  color: var(--grafite);
+  font-size: 0.9375rem;
 }
 
 .feriados {
@@ -57,44 +50,42 @@
 
 .calendario .sabado {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   align-items: center;
   align-self: center;
-  color: var(--texto);
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
+  color: var(--grafite);
+  font-size: 0.9375rem;
 }
 
 .sabado input {
   width: 1rem;
   height: 1rem;
-  accent-color: var(--acao-forte);
+  accent-color: var(--grafite);
+}
+
+.calendario button {
+  height: 2.5rem;
 }
 
 .ajuda,
 .erro {
   flex-basis: 100%;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
 }
 
 .ajuda {
-  color: var(--texto-suave);
+  color: var(--lapis);
 }
 
 .erro {
   color: var(--critica);
 }
 
-/* O resumo da programação, na faixa âmbar de uma nota de prancha. */
+/* O resumo da programação, a frase que se lê antes do desenho: de quando a quando, e o que é crítico. */
 .resumo {
+  max-width: 60rem;
   margin: 0 0 1.25rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--acao) 35%, transparent);
-  border-left: 4px solid var(--acao);
-  border-radius: var(--raio-pequeno);
-  background: var(--destaque-fundo);
-  color: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.45;
 }

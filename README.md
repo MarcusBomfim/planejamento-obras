@@ -321,7 +321,7 @@ A mensagem que falha volta mais tarde — 30 segundos, depois um minuto, dois, a
 
 ### No navegador
 
-O mesmo exemplo, nas telas. No painel, a obra do README aparece crítica, ao lado de outras duas para comparar — uma em dia e uma ainda sem medição. O painel se atualiza sozinho:
+O mesmo exemplo, nas telas. No painel, a obra do README aparece crítica, ao lado de outras duas para comparar — uma em dia e uma ainda sem medição. Os índices de prazo e de custo de todas as obras ficam na mesma escala, e o risco do 1,00 — o planejado — atravessa o quadro de cima a baixo: o que fica à esquerda dele está atrás, e a faixa hachurada é a das obras críticas. O painel se atualiza sozinho:
 
 ![O painel das obras: a do README crítica, uma em dia e uma ainda sem medição](docs/imagens/painel.png)
 

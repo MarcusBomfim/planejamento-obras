@@ -1,56 +1,57 @@
+/*
+ * O Gantt numa folha. Gestão por exceção também aqui: as atividades com
+ * folga ficam no cinza do lápis, e só o caminho crítico tem cor.
+ */
 .figura {
-  --hachura: var(--borda-forte);
-  --hachura-fundo: var(--superficie-2);
+  --hachura: var(--risco-forte);
+  --hachura-fundo: var(--papel-2);
 
   display: grid;
   gap: 1rem;
   margin: 0;
   padding: 1.25rem;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
+  background: var(--papel);
 }
 
 .legenda {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  align-items: center;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
   justify-content: space-between;
 }
 
 .titulo {
-  font-size: 1.05rem;
+  font-size: 1.5rem;
+  font-stretch: var(--estreita);
   font-weight: 600;
+  line-height: 1.1;
 }
 
 .legenda ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem 1.5rem;
   margin: 0;
   padding: 0;
-  color: var(--texto-suave);
+  color: var(--lapis);
   list-style: none;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
-/* Cada amostra num rótulo, com o desenho antes da palavra. */
+/* Cada amostra com o desenho antes da palavra. */
 .legenda li {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   align-items: center;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
-  background: var(--superficie-2);
 }
 
 .legenda li::before {
-  width: 1.1rem;
-  height: 0.65rem;
-  border-radius: 3px;
+  width: 1.25rem;
+  height: 0.6rem;
+  border-radius: 1px;
   content: '';
 }
 
@@ -63,34 +64,31 @@
 }
 
 .legenda .amostraFolga::before {
-  height: 0.25rem;
-  border-radius: 2px;
-  background: var(--borda-forte);
+  height: 0.2rem;
+  background: var(--risco-forte);
 }
 
 .legenda .amostraMarco::before {
   width: 0.6rem;
   height: 0.6rem;
-  border-radius: 1px;
-  background: var(--texto);
+  background: var(--grafite);
   transform: rotate(45deg);
 }
 
 .legenda .amostraNaoUtil::before {
-  border: 1px solid var(--borda);
-  border-radius: 2px;
+  border: 1px solid var(--risco);
   background: repeating-linear-gradient(-45deg, var(--hachura) 0 1px, var(--hachura-fundo) 1px 4px);
 }
 
 .legenda .amostraHoje::before {
   height: 0;
-  border-top: 2px dashed var(--acao);
+  border-top: 2px dashed var(--grafite);
   border-radius: 0;
 }
 
 .rolagem {
   overflow-x: auto;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco);
   border-radius: var(--raio-pequeno);
 }
 
@@ -100,11 +98,11 @@
 
 /* A faixa do alto, com os meses e as segundas-feiras. */
 .cabecalho {
-  fill: var(--superficie-2);
+  fill: var(--papel-2);
 }
 
 .faixa {
-  fill: var(--superficie-2);
+  fill: color-mix(in srgb, var(--papel-2) 60%, transparent);
 }
 
 .hachuraFundo {
@@ -117,42 +115,38 @@
 }
 
 .divisao {
-  stroke: var(--borda-forte);
+  stroke: var(--risco-forte);
 }
 
 .mes {
-  fill: var(--texto);
-  font-family: var(--fonte-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.dia {
-  fill: var(--texto-suave);
-  font-family: var(--fonte-mono);
-  font-size: 10px;
-}
-
-/* Hoje, no âmbar da marca, por cima de tudo menos das barras. */
-.hoje {
-  stroke: var(--acao);
-  stroke-dasharray: 4 3;
-  stroke-width: 2;
-}
-
-.codigo {
-  dominant-baseline: middle;
-  fill: var(--texto);
-  font-family: var(--fonte-mono);
+  fill: var(--grafite);
   font-size: 12px;
   font-weight: 600;
 }
 
+.dia {
+  fill: var(--lapis);
+  font-size: 11px;
+}
+
+/* Hoje, no grafite tracejado, o mesmo risco da última medição na curva S. */
+.hoje {
+  stroke: var(--grafite);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+}
+
+.codigo {
+  dominant-baseline: middle;
+  fill: var(--grafite);
+  font-size: 13px;
+  font-stretch: var(--estreita);
+  font-weight: 650;
+}
+
 .descricao {
   dominant-baseline: middle;
-  fill: var(--texto-suave);
+  fill: var(--lapis);
   font-size: 13px;
 }
 
@@ -171,12 +165,11 @@
 
 /* A folga total, a linha fina até as datas tarde. */
 .folga {
-  fill: var(--borda-forte);
-  rx: 2px;
+  fill: var(--risco-forte);
 }
 
 .marco {
-  fill: var(--texto);
+  fill: var(--grafite);
 }
 
 .marcoCritico {
@@ -187,12 +180,11 @@
 .ligacaoCritica {
   fill: none;
   stroke-linejoin: round;
-  stroke-width: 1.5;
+  stroke-width: 1.25;
 }
 
 .ligacao {
-  stroke: var(--texto-suave);
-  opacity: 0.7;
+  stroke: var(--risco-forte);
 }
 
 .ligacaoCritica {
@@ -200,7 +192,7 @@
 }
 
 .seta {
-  fill: var(--texto-suave);
+  fill: var(--risco-forte);
 }
 
 .setaCritica {
@@ -208,7 +200,11 @@
 }
 
 .tabela {
-  font-size: 0.88rem;
+  font-size: 0.875rem;
+}
+
+.tabela thead th {
+  background: var(--papel-2);
 }
 
 .tabela tbody tr:last-child > * {

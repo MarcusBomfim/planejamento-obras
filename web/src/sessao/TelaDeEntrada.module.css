@@ -1,116 +1,157 @@
-/* A entrada em duas metades: a prancha azul-marinho com o que o sistema faz, e o formulário. */
+/* A entrada em duas metades: no concreto, o que o sistema faz, com a curva S; no papel, o formulário. */
 .pagina {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   min-height: 100vh;
 }
 
-/* O papel quadriculado de uma prancha de engenharia, no azul-marinho do menu. */
 .vitrine {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
   justify-content: center;
-  padding: clamp(2rem, 6vw, 5rem);
-  background-color: var(--lateral);
-  background-image:
-    linear-gradient(rgb(148 163 184 / 9%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 9%) 1px, transparent 1px),
-    linear-gradient(rgb(148 163 184 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 4%) 1px, transparent 1px);
-  background-position: -1px -1px;
-  background-size:
-    96px 96px,
-    96px 96px,
-    24px 24px,
-    24px 24px;
-  color: var(--lateral-texto);
+  padding: clamp(2rem, 6vw, 5.5rem);
 }
 
-.simbolo {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: var(--raio);
-  background: var(--acao);
-  color: var(--acao-texto);
-}
-
-.simbolo svg {
-  width: 28px;
-  height: 28px;
-}
-
+/* A frase grande e estreita, como as letras pintadas numa placa de obra. */
 .frase {
-  max-width: 30rem;
+  max-width: 13ch;
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-stretch: var(--estreita);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.curva {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  overflow: visible;
+}
+
+.base {
+  stroke: var(--risco-forte);
+}
+
+.tracado path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.planejado {
+  stroke: var(--planejado);
+  stroke-dasharray: 8 7;
+}
+
+.agregado {
+  stroke: var(--agregado);
+}
+
+.real {
+  stroke: var(--real);
+}
+
+.medicao {
+  stroke: var(--grafite);
+  stroke-dasharray: 2 5;
+}
+
+.rotulo,
+.sigla {
+  fill: var(--grafite);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+}
+
+.sigla {
+  dominant-baseline: middle;
+}
+
+/*
+ * O único movimento da aplicação que ninguém pediu: ao abrir a página, a
+ * curva se desenha da esquerda para a direita, uma vez. Quem pede menos
+ * movimento já a vê pronta.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .curva {
+    animation: plotar 1.6s cubic-bezier(0.3, 0, 0.2, 1) 0.2s both;
+  }
+}
+
+@keyframes plotar {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  to {
+    clip-path: inset(-10% -10% -10% 0);
+  }
 }
 
 .pontos {
   display: grid;
-  gap: 0.7rem;
+  max-width: 30rem;
   margin: 0;
   padding: 0;
+  color: var(--lapis);
   list-style: none;
 }
 
 .pontos li {
-  display: flex;
-  gap: 0.7rem;
-  align-items: center;
-}
-
-/* O quadradinho âmbar de cada ponto, como as marcas de uma planta. */
-.pontos li::before {
-  flex: none;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 1px;
-  background: var(--acao);
-  content: '';
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--risco-forte);
 }
 
 .cartao {
   display: grid;
   gap: 0.75rem;
   align-content: center;
-  width: min(30rem, 100%);
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 2.5rem clamp(1.5rem, 5vw, 4.5rem);
+  border-left: 1px solid var(--risco-forte);
+  background: var(--papel);
+}
+
+.cartao > * {
+  max-width: 28rem;
+}
+
+.simbolo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--grafite);
+  color: var(--papel);
 }
 
 .cartao h1 {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 2.25rem;
 }
 
 .chamada {
   margin: 0 0 0.75rem;
-  color: var(--texto-suave);
+  color: var(--lapis);
 }
 
 .cartao label {
-  color: var(--texto-suave);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  color: var(--lapis);
+  font-size: 0.8125rem;
 }
 
 .cartao textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid var(--borda-forte);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio-pequeno);
-  background: var(--superficie);
-  color: var(--texto);
-  font: 0.82rem/1.45 var(--fonte-mono);
+  background: var(--papel);
+  color: var(--grafite);
+  font: 0.8125rem/1.45 var(--fonte-mono);
   resize: vertical;
 }
 
@@ -121,8 +162,8 @@
 .aviso {
   margin: 0;
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--atencao);
-  border-radius: var(--raio-pequeno);
+  border-left: 3px solid var(--atencao);
+  border-radius: 0 var(--raio) var(--raio) 0;
   background: var(--atencao-fundo);
   color: var(--atencao);
 }
@@ -134,23 +175,24 @@
 
 .ajuda {
   margin: 0.75rem 0 0;
-  color: var(--texto-suave);
-  font-size: 0.82rem;
+  color: var(--lapis);
+  font-size: 0.8125rem;
 }
 
 .ajuda code {
   display: block;
   margin-top: 0.45rem;
   padding: 0.65rem 0.8rem;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco);
   border-radius: var(--raio-pequeno);
-  background: var(--superficie);
+  background: var(--papel-2);
+  color: var(--grafite);
   font-family: var(--fonte-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
-/* Na tela estreita, a prancha vira uma faixa no alto, só com a marca e a frase. */
+/* Na tela estreita, só a frase fica em cima, menor; a curva e os pontos saem, e o formulário vem logo. */
 @media (width < 56rem) {
   .pagina {
     grid-template-columns: minmax(0, 1fr);
@@ -158,24 +200,22 @@
   }
 
   .vitrine {
-    flex-direction: row;
-    gap: 1rem;
-    align-items: center;
-    justify-content: start;
-    padding: 1.25rem 1.5rem;
-  }
-
-  .simbolo {
-    flex: none;
-    width: 2.75rem;
-    height: 2.75rem;
+    padding: 1.5rem;
   }
 
   .frase {
-    font-size: 1.05rem;
+    max-width: none;
+    font-size: 1.75rem;
   }
 
+  .curva,
   .pontos {
     display: none;
+  }
+
+  .cartao {
+    align-content: start;
+    border-top: 1px solid var(--risco-forte);
+    border-left: 0;
   }
 }

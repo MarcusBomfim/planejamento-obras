@@ -2,6 +2,7 @@ import { api, type Esquemas } from '../api/cliente';
 import { comoProblema } from '../api/problemas';
 import { AvisoDeProblema } from '../comum/AvisoDeProblema';
 import { Carregando } from '../comum/Carregando';
+import { EscalaDosIndices, NumerosDaEscala } from '../comum/EscalaDosIndices';
 import { OrdemDasSituacoes, type SituacaoDaObra } from '../comum/situacao';
 import { CartaoDaObra } from './CartaoDaObra';
 import estilos from './TelaDoPainel.module.css';
@@ -80,13 +81,26 @@ function Obras({ obras }: { readonly obras: readonly ObraNoPainel[] }) {
         })}
       </ul>
 
-      <ul className={estilos.obras}>
-        {obras.map((obra) => (
-          <li key={obra.acompanhamento}>
-            <CartaoDaObra obra={obra} />
-          </li>
-        ))}
-      </ul>
+      <div className={estilos.quadro}>
+        <div className={estilos.titulos} aria-hidden="true">
+          <span>Obra</span>
+          <span>Situação</span>
+          <EscalaDosIndices indices={[]} className={estilos.regua}>
+            <NumerosDaEscala />
+          </EscalaDosIndices>
+          <span>Índices</span>
+          <span className="numero">Estimativa no término</span>
+          <span className="numero">Variação no término</span>
+        </div>
+
+        <ul className={estilos.obras}>
+          {obras.map((obra) => (
+            <li key={obra.acompanhamento}>
+              <CartaoDaObra obra={obra} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

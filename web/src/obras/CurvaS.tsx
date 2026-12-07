@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { Esquemas } from '../api/cliente';
 import { formatarMes, formatarMoeda, formatarMoedaCompacta } from '../comum/formatacao';
-import { montarCurva, RotulosDasSeries, type Dimensoes } from './curva';
+import { montarCurva, RotulosDasSeries, type Dimensoes, type NomeDaSerie, type Serie } from './curva';
 import estilos from './CurvaS.module.css';
 
 // Do tamanho em que a curva aparece numa tela comum: o texto do gráfico sai
@@ -11,6 +11,38 @@ const Tamanho: Dimensoes = {
   altura: 360,
   margem: { topo: 16, direita: 44, base: 40, esquerda: 88 },
 };
+
+/** As siglas no fim de cada linha: a legenda vem escrita no próprio desenho. */
+const Siglas: Readonly<Record<NomeDaSerie, string>> = {
+  valorPlanejado: 'VP',
+  valorAgregado: 'VA',
+  custoReal: 'CR',
+};
+
+/** A distância mínima entre duas siglas, para uma não cobrir a outra quando as linhas terminam juntas. */
+const EntreSiglas = 15;
+
+/** Onde vai a sigla de cada série: depois do último ponto, empurrada para não encostar na de outra série. */
+function posicoesDasSiglas(series: readonly Serie[]): { nome: NomeDaSerie; x: number; y: number }[] {
+  const fins = series.flatMap((serie) => {
+    const ultimo = serie.pontos.at(-1);
+
+    return ultimo ? [{ nome: serie.nome, x: ultimo.x + 10, y: ultimo.y }] : [];
+  });
+
+  for (const fim of fins) {
+    for (const outro of fins) {
+      if (outro !== fim && Math.abs(outro.x - fim.x) < 40 && Math.abs(outro.y - fim.y) < EntreSiglas) {
+        const [deCima, deBaixo] = outro.y <= fim.y ? [outro, fim] : [fim, outro];
+        const falta = EntreSiglas - (deBaixo.y - deCima.y);
+        deCima.y -= falta / 2;
+        deBaixo.y += falta / 2;
+      }
+    }
+  }
+
+  return fins;
+}
 
 /**
  * A curva S: valor planejado, valor agregado e custo real acumulados, mês a
@@ -81,11 +113,22 @@ export function CurvaS({
           </g>
         )}
 
+        {posicoesDasSiglas(geometria.series).map((sigla) => (
+          <text
+            key={sigla.nome}
+            x={sigla.x}
+            y={sigla.y}
+            className={`${estilos.sigla ?? ''} ${estilos[sigla.nome] ?? ''}`}
+          >
+            {Siglas[sigla.nome]}
+          </text>
+        ))}
+
         {geometria.series.map((serie) => (
           <g key={serie.nome} className={estilos[serie.nome]}>
             <path d={serie.caminho} className={estilos.linha} />
             {serie.pontos.map((ponto) => (
-              <circle key={ponto.mes} cx={ponto.x} cy={ponto.y} r={4} className={estilos.ponto}>
+              <circle key={ponto.mes} cx={ponto.x} cy={ponto.y} r={3.5} className={estilos.ponto}>
                 <title>{`${RotulosDasSeries[serie.nome]} em ${formatarMes(ponto.mes)}: ${formatarMoeda(ponto.valor)}`}</title>
               </circle>
             ))}

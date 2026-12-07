@@ -34,18 +34,19 @@ export function TelaDeEntrada() {
   return (
     <main className={estilos.pagina}>
       <div className={estilos.vitrine}>
-        <span className={estilos.simbolo}>
-          <Icone nome="marca" />
-        </span>
-        <p className={estilos.frase}>Do cronograma à curva S: cada obra medida contra a linha de base.</p>
+        <p className={estilos.frase}>Cada obra medida contra a linha de base.</p>
+        <CurvaDaEntrada />
         <ul className={estilos.pontos}>
           <li>O caminho crítico e as datas, calculados pela API</li>
           <li>Os índices de prazo e de custo a cada medição</li>
-          <li>O painel das obras atualizado em segundo plano</li>
+          <li>O painel das obras atualizado sozinho</li>
         </ul>
       </div>
 
       <form className={estilos.cartao} onSubmit={enviar} aria-labelledby="titulo-entrada">
+        <span className={estilos.simbolo}>
+          <Icone nome="marca" />
+        </span>
         <h1 id="titulo-entrada">Planejamento de Obras</h1>
         <p className={estilos.chamada}>Entre com o token de acesso da sua empresa.</p>
 
@@ -89,5 +90,37 @@ export function TelaDeEntrada() {
         </p>
       </form>
     </main>
+  );
+}
+
+/**
+ * Uma curva S de exemplo, que se desenha da esquerda para a direita quando a
+ * página abre, como o traço de uma plotadora: o planejado tracejado, o
+ * agregado abaixo dele e o custo real acima — uma obra atrasada e cara, o
+ * que o painel existe para mostrar. É só desenho, escondido do leitor de tela.
+ */
+function CurvaDaEntrada() {
+  return (
+    <svg className={estilos.curva} viewBox="0 0 520 270" aria-hidden="true">
+      <line x1="0" x2="480" y1="250" y2="250" className={estilos.base} />
+      <g className={estilos.tracado}>
+        <path d="M0,250 C200,250 280,24 480,22" className={estilos.planejado} />
+        <path d="M0,250 C150,250 240,176 300,150" className={estilos.agregado} />
+        <path d="M0,250 C140,250 220,120 300,104" className={estilos.real} />
+        <line x1="300" x2="300" y1="8" y2="250" className={estilos.medicao} />
+        <text x="306" y="16" className={estilos.rotulo}>
+          última medição
+        </text>
+        <text x="488" y="26" className={estilos.sigla}>
+          VP
+        </text>
+        <text x="308" y="154" className={estilos.sigla}>
+          VA
+        </text>
+        <text x="308" y="100" className={estilos.sigla}>
+          CR
+        </text>
+      </g>
+    </svg>
   );
 }

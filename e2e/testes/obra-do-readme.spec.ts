@@ -26,7 +26,7 @@ test('do token ao painel, e do painel à curva S da obra', async ({ page }) => {
 
   const cartao = page.getByRole('article').filter({ hasText: 'Linha de base 1 — contrato' });
   await expect(cartao).toContainText('Crítica');
-  await expect(cartao).toContainText('Medição 2 · nov./2026');
+  await expect(cartao).toContainText('Medição 2, de nov./2026');
   await expect(cartao.getByText('0,74')).toBeVisible();
   await expect(cartao.getByText('0,96')).toBeVisible();
 
@@ -61,7 +61,7 @@ test('a medição nova chega ao painel aberto, pela caixa de saída e pelo proce
   const { token, acompanhamento } = lerObra();
   await entrar(page, '/');
   const cartao = page.getByRole('article').filter({ hasText: 'Linha de base 1 — contrato' });
-  await expect(cartao).toContainText('Medição 2 · nov./2026');
+  await expect(cartao).toContainText('Medição 2, de nov./2026');
 
   const api = await request.newContext({
     baseURL: Api,
@@ -75,5 +75,5 @@ test('a medição nova chega ao painel aberto, pela caixa de saída e pelo proce
   await api.dispose();
 
   // Sem recarregar: o painel pergunta de novo sozinho, a cada 30 segundos.
-  await expect(cartao).toContainText('Medição 3 · dez./2026', { timeout: 45_000 });
+  await expect(cartao).toContainText('Medição 3, de dez./2026', { timeout: 45_000 });
 });

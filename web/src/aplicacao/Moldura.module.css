@@ -1,125 +1,105 @@
 /*
- * A coluna do menu é pintada na moldura, e não só no menu: ele tem a altura
- * da janela e fica preso, mas a página pode ser bem mais alta que ela.
+ * A faixa do alto, no papel, com o risco embaixo: a marca, as áreas e quem
+ * entrou. A área aberta tem o traço grosso de grafite, encostado no risco.
  */
 .moldura {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
   min-height: 100vh;
-  background: linear-gradient(90deg, var(--lateral) 0 15rem, transparent 15rem);
 }
 
-/* O menu escuro à esquerda, preso enquanto a tela rola. */
-.lateral {
+.topo {
   position: sticky;
   top: 0;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  height: 100vh;
-  padding: 1.25rem 0.85rem 1rem;
-  background: var(--lateral);
-  color: var(--lateral-texto);
+  gap: 2.5rem;
+  align-items: stretch;
+  min-height: 3.5rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--risco-forte);
+  background: var(--papel);
 }
 
 .marca {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.55rem;
   align-items: center;
-  padding: 0.2rem 0.4rem;
-  color: #ffffff;
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 1.125rem;
+  font-stretch: var(--estreita);
+  font-weight: 650;
+  line-height: 1;
   text-decoration: none;
-}
-
-.marca:hover {
-  color: #ffffff;
+  white-space: nowrap;
 }
 
 .simbolo {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: var(--raio-pequeno);
-  background: var(--acao);
-  color: var(--acao-texto);
+  background: var(--grafite);
+  color: var(--papel);
+}
+
+.simbolo svg {
+  width: 17px;
+  height: 17px;
+}
+
+.topo nav {
+  display: flex;
 }
 
 .menu {
-  display: grid;
-  gap: 0.15rem;
+  display: flex;
+  gap: 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.menu a {
-  position: relative;
+.menu li {
   display: flex;
-  gap: 0.7rem;
+}
+
+.menu a {
+  display: flex;
   align-items: center;
-  padding: 0.55rem 0.7rem;
-  border-radius: var(--raio-pequeno);
-  color: var(--lateral-texto);
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--lapis);
   font-weight: 500;
   text-decoration: none;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
 }
 
 .menu a:hover {
-  background: var(--lateral-2);
-  color: #ffffff;
+  color: var(--grafite);
 }
 
-/* A área aberta: a faixa âmbar à esquerda, como a marcação de uma prancha. */
 .menu a[aria-current='page'] {
-  background: rgb(245 158 11 / 12%);
-  color: #fbbf24;
+  border-bottom-color: var(--grafite);
+  color: var(--grafite);
   font-weight: 600;
 }
 
-.menu a[aria-current='page']::before {
-  position: absolute;
-  inset: 0.45rem auto 0.45rem -0.85rem;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--acao);
-  content: '';
-}
-
-.lateral :focus-visible {
-  outline-color: #fbbf24;
-}
-
-/* Quem entrou, no pé do menu: as iniciais, o nome, os papéis e o sair. */
+/* Quem entrou, à direita: as iniciais, o nome, os papéis e o sair. */
 .sessao {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.75rem 0.65rem;
+  display: flex;
+  gap: 0.7rem;
   align-items: center;
-  margin-top: auto;
-  padding: 0.85rem;
-  border: 1px solid var(--lateral-borda);
-  border-radius: var(--raio);
-  background: var(--lateral-2);
+  margin-left: auto;
 }
 
 .iniciais {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: var(--raio-pequeno);
-  background: #334155;
-  color: #fbbf24;
-  font-family: var(--fonte-mono);
-  font-size: 0.78rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--risco-forte);
+  border-radius: 50%;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -130,48 +110,35 @@
 .quem {
   display: grid;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .quem strong {
+  max-width: 14rem;
   overflow: hidden;
-  color: #ffffff;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .papeis {
-  color: var(--lateral-suave);
+  color: var(--lapis);
   font-size: 0.75rem;
 }
 
-/* O sair, discreto no fundo escuro: só a borda, até passar o mouse. */
 .sair {
-  display: flex;
-  grid-column: 1 / -1;
-  gap: 0.45rem;
-  align-items: center;
-  justify-content: center;
-  padding-block: 0.45rem;
-  border-color: var(--lateral-borda);
-  background: transparent;
-  color: var(--lateral-texto);
-  font-size: 0.85rem;
+  margin-left: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-}
-
-.sair:hover:not(:disabled) {
-  border-color: var(--lateral-suave);
-  background: var(--lateral);
-  color: #ffffff;
 }
 
 .conteudo {
   width: 100%;
   max-width: 84rem;
-  padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem;
+  margin: 0 auto;
+  padding: 2.25rem clamp(1rem, 3vw, 2.5rem) 4rem;
 }
 
 /* O Gantt usa a tela inteira: quanto mais largo, mais dias à vista. */
@@ -180,62 +147,25 @@
 }
 
 /*
- * Na tela estreita, o menu vira uma faixa escura no alto, em duas linhas: a
- * marca em cima; as áreas e o sair embaixo. O nome de quem entrou fica de
- * fora, para caber num celular.
+ * Na tela estreita, a faixa ganha uma segunda linha: a marca e o sair em
+ * cima, as áreas embaixo. O nome de quem entrou fica de fora, para caber.
  */
-@media (width < 62rem) {
-  .moldura {
-    grid-template-columns: minmax(0, 1fr);
-    background: none;
+@media (width < 48rem) {
+  .topo {
+    position: static;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-top: 0.6rem;
   }
 
-  .lateral {
-    z-index: 2;
-    flex-flow: row wrap;
-    gap: 0.6rem 1rem;
-    align-items: center;
-    height: auto;
-    padding: 0.75rem 1rem;
-  }
-
-  .marca {
+  .topo nav {
+    order: 3;
     flex-basis: 100%;
-    padding: 0;
-  }
-
-  .simbolo {
-    width: 1.9rem;
-    height: 1.9rem;
-  }
-
-  .menu {
-    display: flex;
-  }
-
-  .menu a {
-    gap: 0.45rem;
-    padding: 0.45rem 0.6rem;
-  }
-
-  .menu a[aria-current='page']::before {
-    display: none;
-  }
-
-  .sessao {
-    display: flex;
-    margin: 0 0 0 auto;
-    padding: 0;
-    border: 0;
-    background: none;
+    min-height: 2.5rem;
   }
 
   .iniciais,
   .quem {
     display: none;
-  }
-
-  .sair {
-    padding: 0.4rem 0.7rem;
   }
 }

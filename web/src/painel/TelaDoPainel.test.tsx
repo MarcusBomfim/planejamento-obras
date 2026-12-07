@@ -69,7 +69,7 @@ describe('o painel das obras', () => {
 
     const doReadme = within(cartoes[1] ?? document.body);
     expect(doReadme.getByText('Crítica')).toBeInTheDocument();
-    expect(doReadme.getByText('Medição 2 · nov./2026')).toBeInTheDocument();
+    expect(doReadme.getByText('Medição 2, de nov./2026')).toBeInTheDocument();
     expect(doReadme.getByText('0,74')).toBeInTheDocument();
     expect(doReadme.getByText('0,96')).toBeInTheDocument();
     expect(doReadme.getByText('-R$ 53.336,89')).toBeInTheDocument();
@@ -100,11 +100,11 @@ describe('o painel das obras', () => {
       }),
     );
     abrir('/');
-    expect(await screen.findByText('Medição 2 · nov./2026')).toBeInTheDocument();
+    expect(await screen.findByText('Medição 2, de nov./2026')).toBeInTheDocument();
 
     await act(() => vi.advanceTimersByTimeAsync(IntervaloDeAtualizacao));
 
-    expect(await screen.findByText('Medição 3 · dez./2026')).toBeInTheDocument();
+    expect(await screen.findByText('Medição 3, de dez./2026')).toBeInTheDocument();
   });
 
   test('pede o painel com o token de quem entrou', async () => {

@@ -1,48 +1,61 @@
-/* O selo de uma placa de obra: canto reto, letra de caixa alta, a borda da cor. */
+/*
+ * O selo da situação: a forma e a palavra dizem tudo, a cor só ajuda —
+ * quadrado para crítica, triângulo para atenção, círculo para em dia e o
+ * círculo vazio para a obra ainda sem medição.
+ */
 .selo {
   display: inline-flex;
-  gap: 0.4rem;
+  gap: 0.45rem;
   align-items: center;
-  padding: 0.16rem 0.5rem;
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 0.7rem;
+  padding: 0.1rem 0.55rem 0.1rem 0.45rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--fundo-do-selo);
+  color: var(--cor-do-selo);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
-/* O quadradinho da cor, antes da palavra: a cor ajuda, a palavra diz. */
 .selo::before {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 1px;
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
   background: currentcolor;
   content: '';
 }
 
-.SemMedicao {
-  border-color: color-mix(in srgb, var(--sem-medicao) 35%, transparent);
-  background: var(--sem-medicao-fundo);
-  color: var(--sem-medicao);
-}
-
-.EmDia {
-  border-color: color-mix(in srgb, var(--em-dia) 35%, transparent);
-  background: var(--em-dia-fundo);
-  color: var(--em-dia);
+.Critica {
+  --cor-do-selo: var(--critica);
+  --fundo-do-selo: var(--critica-fundo);
 }
 
 .Atencao {
-  border-color: color-mix(in srgb, var(--atencao) 35%, transparent);
-  background: var(--atencao-fundo);
-  color: var(--atencao);
+  --cor-do-selo: var(--atencao);
+  --fundo-do-selo: var(--atencao-fundo);
 }
 
-.Critica {
-  border-color: color-mix(in srgb, var(--critica) 35%, transparent);
-  background: var(--critica-fundo);
-  color: var(--critica);
+.Atencao::before {
+  width: 0.7rem;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.EmDia {
+  --cor-do-selo: var(--em-dia);
+  --fundo-do-selo: var(--em-dia-fundo);
+}
+
+.EmDia::before {
+  border-radius: 50%;
+}
+
+.SemMedicao {
+  --cor-do-selo: var(--sem-medicao);
+  --fundo-do-selo: var(--sem-medicao-fundo);
+}
+
+.SemMedicao::before {
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: none;
 }

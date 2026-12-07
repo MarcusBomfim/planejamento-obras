@@ -1,80 +1,107 @@
 .analise {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 /*
- * Os indicadores em duas fileiras: os índices e o prazo em cima, em quatro;
- * os valores embaixo, em cinco. Na tela estreita, quantos couberem.
+ * O boletim da medição, numa folha só: os dois índices e o prazo em cima,
+ * em quatro casas; os valores numa faixa embaixo, em cinco. As casas se
+ * dividem por riscos, como as de um formulário. Na tela estreita, quantas
+ * couberem por linha.
  */
 .indicadores {
   display: grid;
   grid-template-columns: repeat(20, minmax(0, 1fr));
-  gap: 0.75rem;
   margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--risco-forte);
+  border-radius: var(--raio);
+  background: var(--papel);
 }
 
-/* Cada indicador ocupa duas linhas da grade, o nome e o valor: o nome que quebra em duas não desalinha os valores ao lado. */
+/* Cada casa ocupa duas linhas da grade, o nome e o valor: o nome que quebra não desalinha os valores ao lado. */
 .indicador {
   display: grid;
   grid-row: span 2;
   grid-column: span 4;
   grid-template-rows: subgrid;
-  row-gap: 0.3rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
+  row-gap: 0.35rem;
+  padding: 1rem 1.25rem 1.1rem;
+  border-top: 1px solid var(--risco);
+  border-left: 1px solid var(--risco);
+  background: var(--papel-2);
 }
 
+/* A primeira fileira — os índices e o prazo — no papel, sem o risco de cima; a de baixo, na faixa cinza. */
 .indicador:nth-child(-n + 4) {
   grid-column: span 5;
+  border-top: 0;
+  background: var(--papel);
 }
 
+.indicador:nth-child(1),
+.indicador:nth-child(5) {
+  border-left: 0;
+}
+
+.indicador dt {
+  color: var(--lapis);
+  font-size: 0.8125rem;
+}
+
+.indicador dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* O complemento do valor — de quantos meses, quanto foi orçado — na linha de baixo. */
+.indicador small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--lapis);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Os dois índices, o que se olha primeiro: o número grande e estreito, e a escala embaixo dele. */
+.indice dd {
+  display: grid;
+  align-content: start;
+}
+
+.indice dd > span:first-child {
+  font-size: 3rem;
+  font-stretch: var(--estreita);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.escala {
+  margin-top: 0.6rem;
+}
+
+.numeros {
+  position: relative;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+
+/* Na tela estreita, as casas em quantas couberem por linha, divididas pelo risco que aparece entre elas. */
 @media (width < 80rem) {
   .indicadores {
-    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    gap: 1px;
+    background: var(--risco);
   }
 
   .indicador,
   .indicador:nth-child(-n + 4) {
     grid-column: auto;
+    border: 0;
+    background: var(--papel);
   }
-}
-
-.indicador dt {
-  color: var(--texto-suave);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.indicador dd {
-  margin: 0;
-  font-size: 1.2rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-/* Os dois índices de desempenho, na letra dos números e maiores, com a régua. */
-.indice dd {
-  font-family: var(--fonte-mono);
-  font-size: 1.9rem;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.indicador small {
-  display: block;
-  margin-top: 0.15rem;
-  color: var(--texto-suave);
-  font-family: var(--fonte);
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: normal;
 }
 
 .EmDia {
@@ -91,40 +118,39 @@
 
 .etapas h2 {
   margin: 0 0 0.75rem;
-  font-size: 1.05rem;
+  font-size: 1.5rem;
 }
 
 .rolagem {
   overflow-x: auto;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--risco-forte);
   border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
+  background: var(--papel);
 }
 
 .rolagem table {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+}
+
+.rolagem thead th {
+  background: var(--papel-2);
 }
 
 .rolagem tbody tr:last-child > * {
   border-bottom: 0;
 }
 
-/* A etapa como o título do seu grupo de itens, na faixa clara da planilha. */
+/* A etapa como o título do seu grupo de itens, na faixa cinza da planilha. */
 .etapa th,
 .etapa td {
-  background: var(--superficie-2);
+  border-top: 1px solid var(--risco-forte);
+  background: var(--papel-2);
   font-weight: 600;
-}
-
-.etapa th,
-.item th {
-  font-family: var(--fonte-mono);
-  font-size: 0.82rem;
 }
 
 .item th,
 .item td:nth-child(2) {
   padding-left: 1.75rem;
-  color: var(--texto-suave);
+  color: var(--lapis);
+  font-weight: 400;
 }

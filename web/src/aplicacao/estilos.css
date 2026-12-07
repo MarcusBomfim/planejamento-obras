@@ -2,94 +2,83 @@
  * As cores e medidas da aplicação, num lugar só. Cada componente tem o seu
  * arquivo .module.css e usa estas variáveis; o tema escuro troca só elas.
  *
- * A cara de uma ferramenta de engenharia: o menu escuro, o âmbar das placas
- * de obra como única cor de destaque, a IBM Plex Sans no texto e a Plex
- * Mono nos códigos e nos índices, cantos retos e linhas finas, como numa
- * prancha. A situação da obra tem cor, mas nunca só cor: o selo diz a
- * situação por escrito, e os gráficos têm a tabela dos números ao lado.
+ * Gestão por exceção: o que não pede ação fica no cinza do concreto e no
+ * grafite do lápis. A cor aparece só onde diz alguma coisa — a situação da
+ * obra (crítica, atenção, em dia) e o custo real da curva S, na caneta azul.
+ * A letra é uma só, a IBM Plex Sans: estreita e pesada nos títulos e nos
+ * índices, como os números pintados numa placa de obra; larga no texto.
  */
 :root {
   color-scheme: light dark;
 
-  --fundo: #f3f5f8;
-  --superficie: #ffffff;
-  --superficie-2: #f8fafc;
-  --borda: #e2e8f0;
-  --borda-forte: #cbd5e1;
-  --texto: #0f172a;
-  --texto-suave: #4f5d73;
-  --destaque: #b45309;
-  --destaque-forte: #92400e;
-  --destaque-fundo: #fef3c7;
-  --acao: #f59e0b;
-  --acao-forte: #d97706;
-  --acao-texto: #111827;
-  --foco: #d97706;
+  --concreto: #e8eae9;
+  --papel: #fbfbfa;
+  --papel-2: #f1f2f1;
+  --grafite: #1e2326;
+  --grafite-2: #3a4247;
+  --lapis: #555d63;
+  --risco: #d0d4d5;
+  --risco-forte: #9ea5a9;
+  --caneta: #2350b8;
 
-  --lateral: #0f172a;
-  --lateral-2: #1e293b;
-  --lateral-borda: #273449;
-  --lateral-texto: #cbd5e1;
-  --lateral-suave: #8b9ab0;
+  --critica: #ae1f3a;
+  --critica-fundo: #f8e1e4;
+  --atencao: #7f5f00;
+  --atencao-fundo: #f3e9c8;
+  --em-dia: #256b5a;
+  --em-dia-fundo: #dcede6;
+  --sem-medicao: #555d63;
+  --sem-medicao-fundo: #e3e5e5;
 
-  --em-dia: #15803d;
-  --em-dia-fundo: #dcfce7;
-  --atencao: #a16207;
-  --atencao-fundo: #fef9c3;
-  --critica: #b91c1c;
-  --critica-fundo: #fee2e2;
-  --sem-medicao: #4f5d73;
-  --sem-medicao-fundo: #eef2f6;
+  /* As faixas de crítica e de atenção na escala dos índices: tênues, para os números lerem por cima. */
+  --zona-critica: rgb(174 31 58 / 9%);
+  --zona-atencao: rgb(127 95 0 / 9%);
 
-  --planejado: #64748b;
-  --agregado: #2563eb;
-  --real: #ea580c;
-  --com-folga: #2563eb;
+  --planejado: #80888d;
+  --agregado: #1e2326;
+  --real: #2350b8;
+  --com-folga: #7a8389;
 
-  --raio: 8px;
-  --raio-pequeno: 6px;
-  --sombra: 0 1px 2px rgb(15 23 42 / 6%);
-  --sombra-elevada: 0 8px 24px rgb(15 23 42 / 10%);
+  --raio: 6px;
+  --raio-pequeno: 2px;
+
   --fonte:
     'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
   --fonte-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  /* A largura da letra estreita, nos títulos e nos números grandes. */
+  --estreita: 78%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #0b1120;
-    --superficie: #111a2e;
-    --superficie-2: #0e1628;
-    --borda: #1f2a40;
-    --borda-forte: #33415c;
-    --texto: #e5e9f0;
-    --texto-suave: #9aa6ba;
-    --destaque: #fbbf24;
-    --destaque-forte: #fcd34d;
-    --destaque-fundo: #2a2210;
-    --foco: #fbbf24;
+    --concreto: #171a1c;
+    --papel: #1f2326;
+    --papel-2: #262a2e;
+    --grafite: #e3e6e5;
+    --grafite-2: #c3c8ca;
+    --lapis: #a0a8ad;
+    --risco: #33383c;
+    --risco-forte: #5a6166;
+    --caneta: #8db0f7;
 
-    --lateral: #070c18;
-    --lateral-2: #131c30;
-    --lateral-borda: #1f2a40;
+    --critica: #f4877f;
+    --critica-fundo: #3a1d22;
+    --atencao: #e2be4f;
+    --atencao-fundo: #33290e;
+    --em-dia: #6cc3a5;
+    --em-dia-fundo: #17312a;
+    --sem-medicao: #a0a8ad;
+    --sem-medicao-fundo: #2a2e31;
 
-    --em-dia: #4ade80;
-    --em-dia-fundo: #0f2a1a;
-    --atencao: #facc15;
-    --atencao-fundo: #2c2608;
-    --critica: #f87171;
-    --critica-fundo: #3a1414;
-    --sem-medicao: #9aa6ba;
-    --sem-medicao-fundo: #1a2438;
+    --zona-critica: rgb(244 135 127 / 11%);
+    --zona-atencao: rgb(226 190 79 / 9%);
 
-    --planejado: #94a3b8;
-    --agregado: #60a5fa;
-    --real: #fb923c;
-    --com-folga: #60a5fa;
-
-    --sombra: 0 1px 2px rgb(0 0 0 / 40%);
-    --sombra-elevada: 0 8px 24px rgb(0 0 0 / 45%);
+    --planejado: #8c959a;
+    --agregado: #e3e6e5;
+    --real: #8db0f7;
+    --com-folga: #7d878d;
   }
 }
 
@@ -101,73 +90,74 @@
 
 body {
   margin: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  font: 15px/1.55 var(--fonte);
+  background: var(--concreto);
+  color: var(--grafite);
+  font: 400 15px/1.5 var(--fonte);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
+  font-stretch: var(--estreita);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 h1 {
-  margin: 0 0 0.35rem;
-  font-size: 1.8rem;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  font-size: 2.5rem;
+  letter-spacing: -0.01em;
 }
 
 a {
-  color: var(--destaque);
-  text-underline-offset: 0.18em;
+  color: inherit;
+  text-decoration-color: var(--risco-forte);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--destaque-forte);
+  text-decoration-color: currentcolor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--foco);
+  outline: 2px solid var(--caneta);
   outline-offset: 2px;
 }
 
-/* O botão principal no âmbar das placas de obra, com o texto escuro: contraste de sobra. */
+/* O botão principal no grafite, sem enfeite: é o único preenchido da tela. */
 button {
-  padding: 0.55rem 1.05rem;
-  border: 1px solid transparent;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--grafite);
   border-radius: var(--raio-pequeno);
-  background: var(--acao);
-  color: var(--acao-texto);
+  background: var(--grafite);
+  color: var(--papel);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
 }
 
 button:hover:not(:disabled) {
-  background: var(--acao-forte);
+  border-color: var(--grafite-2);
+  background: var(--grafite-2);
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 button.secundario {
-  border-color: var(--borda-forte);
+  border-color: var(--risco-forte);
   background: transparent;
-  color: var(--texto);
+  color: var(--grafite);
 }
 
 button.secundario:hover:not(:disabled) {
-  border-color: var(--texto-suave);
-  background: var(--superficie-2);
+  border-color: var(--grafite);
+  background: transparent;
 }
 
 input,
@@ -179,39 +169,36 @@ textarea {
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  border-color: var(--foco);
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(245 158 11 / 25%);
+  border-color: var(--caneta);
+  outline: 1px solid var(--caneta);
+  outline-offset: 0;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
 }
 
 th,
 td {
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--borda);
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--risco);
   text-align: left;
 }
 
 th {
-  color: var(--texto-suave);
-  font-size: 0.85rem;
   font-weight: 600;
 }
 
 thead th {
-  background: var(--superficie-2);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-bottom-color: var(--risco-forte);
+  color: var(--lapis);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 tbody tr:hover {
-  background: var(--superficie-2);
+  background: var(--papel-2);
 }
 
 .numero {
@@ -220,45 +207,134 @@ tbody tr:hover {
 }
 
 /*
- * A régua de um índice de desempenho, embaixo do número: a barra até o
- * valor, na cor do índice, e o risco do 1,00 — o planejado —, a quatro
- * quintos dela. Vai no par termo e definição; até onde a barra vai, diz
- * --preenchido (comum/regua.ts).
+ * A escala dos índices de desempenho, de 0,60 a 1,30: a faixa crítica
+ * (abaixo de 0,85) hachurada, a de atenção (até 0,95) lisa, e o prumo do
+ * 1,00 — o planejado — em grafite. Cada índice é um trilho que sai do prumo
+ * e vai até o valor (comum/EscalaDosIndices.tsx). No painel, as escalas das obras
+ * ficam umas embaixo das outras, e o prumo atravessa todas.
  */
-.regua dd {
+.escala {
   position: relative;
-  padding-bottom: 0.85rem;
-}
-
-.regua dd::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.15rem;
-  left: 0;
-  height: 5px;
-  border-radius: 3px;
+  display: grid;
+  align-content: center;
   background:
-    linear-gradient(currentcolor, currentcolor) 0 0 / var(--preenchido, 0%) 100% no-repeat,
-    var(--borda);
+    repeating-linear-gradient(-45deg, var(--zona-critica) 0 1.5px, transparent 1.5px 6px) 0 0 /
+      var(--x-critica) 100% no-repeat,
+    linear-gradient(
+      90deg,
+      var(--zona-critica) 0 var(--x-critica),
+      var(--zona-atencao) var(--x-critica) var(--x-atencao),
+      transparent var(--x-atencao)
+    );
+}
+
+.escala::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x-prumo) - 1px);
+  width: 2px;
+  background: var(--grafite);
   content: '';
 }
 
-.regua dd::before {
+/*
+ * Uma linha da escala, da altura de uma linha de texto: o trilho fica ao lado
+ * do número que ele desenha. A guia fina mostra até onde a escala vai.
+ */
+.faixa {
+  position: relative;
+  height: 1.75rem;
+  background: linear-gradient(var(--risco), var(--risco)) 0 50% / 100% 1px no-repeat;
+}
+
+.faixa:empty {
+  background: none;
+}
+
+/* O trilho de um índice: do prumo até o valor, com a marca da situação na ponta. */
+.trilho {
   position: absolute;
-  bottom: 0;
-  left: 80%;
-  z-index: 1;
-  width: 2px;
-  height: 9px;
-  border-radius: 1px;
-  background: var(--texto-suave);
+  top: 50%;
+  left: var(--inicio);
+  width: var(--largura);
+  height: 4px;
+  margin-top: -2px;
+  background: var(--cor-do-trilho);
+}
+
+.trilho::after {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  background: var(--cor-do-trilho);
+  box-shadow: 0 0 0 2px var(--papel);
   content: '';
+}
+
+.trilho[data-lado='antes']::after {
+  left: -5.5px;
+}
+
+.trilho[data-lado='depois']::after {
+  right: -5.5px;
+}
+
+/* A marca tem a forma da situação, além da cor: quadrado, triângulo, círculo. */
+.trilho[data-situacao='Critica'] {
+  --cor-do-trilho: var(--critica);
+}
+
+.trilho[data-situacao='Atencao'] {
+  --cor-do-trilho: var(--atencao);
+}
+
+.trilho[data-situacao='Atencao']::after {
+  width: 13px;
+  height: 12px;
+  margin-top: -7px;
+  box-shadow: none;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.trilho[data-situacao='Atencao'][data-lado='antes']::after {
+  left: -6.5px;
+}
+
+.trilho[data-situacao='EmDia'] {
+  --cor-do-trilho: var(--em-dia);
+}
+
+.trilho[data-situacao='EmDia']::after {
+  border-radius: 50%;
+}
+
+/*
+ * Os números dos riscos: o 0,85 e o 0,95 terminam no seu risco, do lado da
+ * faixa que fecham; o 1,00 começa depois do prumo, em grafite.
+ */
+.numero-da-escala {
+  position: absolute;
+  color: var(--lapis);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  transform: translateX(calc(-100% - 0.3rem));
+}
+
+.numero-da-escala:last-child {
+  color: var(--grafite);
+  font-weight: 600;
+  transform: translateX(0.4rem);
 }
 
 .subtitulo {
-  max-width: 60rem;
-  margin: 0 0 1.75rem;
-  color: var(--texto-suave);
+  max-width: 44rem;
+  margin: 0 0 2rem;
+  color: var(--lapis);
+  font-size: 1rem;
+  text-wrap: pretty;
 }
 
 .somente-leitor {

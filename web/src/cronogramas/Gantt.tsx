@@ -152,10 +152,10 @@ export function Gantt({
 
           {gantt.linhas.map((linha) => (
             <g key={linha.codigo}>
-              <text x={14} y={linha.y + meio} className={estilos.codigo}>
+              <text x={16} y={linha.y + meio} className={estilos.codigo}>
                 {linha.codigo}
               </text>
-              <text x={66} y={linha.y + meio} className={estilos.descricao}>
+              <text x={64} y={linha.y + meio} className={estilos.descricao}>
                 {encurtar(linha.descricao, 27)}
               </text>
 
@@ -172,10 +172,10 @@ export function Gantt({
               {linha.barra && (
                 <rect
                   x={linha.barra.x + 1}
-                  y={linha.y + 7}
+                  y={linha.y + 9}
                   width={linha.barra.largura - 2}
-                  height={Tamanho.alturaDaLinha - 14}
-                  rx={4}
+                  height={Tamanho.alturaDaLinha - 18}
+                  rx={2}
                   className={linha.critica ? estilos.barraCritica : estilos.barra}
                 >
                   <title>{`${linha.codigo} — ${linha.descricao}`}</title>

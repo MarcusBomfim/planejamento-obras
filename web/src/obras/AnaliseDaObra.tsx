@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Esquemas } from '../api/cliente';
 import { formatarIndice, formatarMeses, formatarMoeda } from '../comum/formatacao';
-import { estiloDaRegua } from '../comum/regua';
+import { EscalaDosIndices, NumerosDaEscala } from '../comum/EscalaDosIndices';
 import { situacaoDoIndice } from '../comum/situacao';
 import { CurvaS } from './CurvaS';
 import estilos from './AnaliseDaObra.module.css';
@@ -14,8 +14,10 @@ function nivel(numero: string): number {
 }
 
 /**
- * Os indicadores da obra, a curva S e a tabela por etapa. Os índices vêm na
- * cor da régua da situação — e sempre com o número escrito ao lado.
+ * Os indicadores da obra, como um boletim de medição: os dois índices em
+ * cima, grandes e na escala, com o prazo ao lado; os valores numa faixa
+ * embaixo. Depois, a curva S e a tabela por etapa. Os índices vêm na cor da
+ * situação — e sempre com o número escrito.
  */
 export function AnaliseDaObra({ analise }: { readonly analise: Analise }) {
   const { obra, prazo } = analise;
@@ -24,20 +26,8 @@ export function AnaliseDaObra({ analise }: { readonly analise: Analise }) {
   return (
     <div className={estilos.analise}>
       <dl className={estilos.indicadores}>
-        <Indicador
-          nome="IDP — desempenho de prazo"
-          classe={estilos[situacaoDoIndice(obra.indiceDeDesempenhoDePrazo)]}
-          indice={obra.indiceDeDesempenhoDePrazo}
-        >
-          {formatarIndice(obra.indiceDeDesempenhoDePrazo)}
-        </Indicador>
-        <Indicador
-          nome="IDC — desempenho de custo"
-          classe={estilos[situacaoDoIndice(obra.indiceDeDesempenhoDeCusto)]}
-          indice={obra.indiceDeDesempenhoDeCusto}
-        >
-          {formatarIndice(obra.indiceDeDesempenhoDeCusto)}
-        </Indicador>
+        <Indice nome="Desempenho de prazo (IDP)" indice={obra.indiceDeDesempenhoDePrazo} />
+        <Indice nome="Desempenho de custo (IDC)" indice={obra.indiceDeDesempenhoDeCusto} />
         <Indicador nome="Prazo agregado">
           {formatarMeses(prazo.prazoAgregadoEmMeses)}
           <small> de {prazo.prazoDecorridoEmMeses} decorridos</small>
@@ -117,25 +107,34 @@ export function AnaliseDaObra({ analise }: { readonly analise: Analise }) {
   );
 }
 
-/** Um indicador; o índice de desempenho, quando há, ganha a régua embaixo do número. */
+/** Um índice de desempenho: o número grande, na cor da situação, e o trilho na escala embaixo. */
+function Indice({ nome, indice }: { readonly nome: string; readonly indice: number | null }) {
+  return (
+    <div className={`${estilos.indicador ?? ''} ${estilos.indice ?? ''}`}>
+      <dt>{nome}</dt>
+      <dd>
+        <span className={estilos[situacaoDoIndice(indice)]}>{formatarIndice(indice)}</span>
+        <EscalaDosIndices indices={[{ nome, valor: indice }]} className={estilos.escala} />
+        <span className={estilos.numeros} aria-hidden="true">
+          <NumerosDaEscala />
+        </span>
+      </dd>
+    </div>
+  );
+}
+
+/** Um indicador em valor, meses ou reais. */
 function Indicador({
   nome,
   classe,
-  indice,
   children,
 }: {
   readonly nome: string;
   readonly classe?: string | undefined;
-  readonly indice?: number | null | undefined;
   readonly children: ReactNode;
 }) {
-  const comRegua = indice !== undefined;
-
   return (
-    <div
-      className={comRegua ? `regua ${estilos.indicador ?? ''} ${estilos.indice ?? ''}` : estilos.indicador}
-      style={comRegua ? estiloDaRegua(indice) : undefined}
-    >
+    <div className={estilos.indicador}>
       <dt>{nome}</dt>
       <dd className={classe}>{children}</dd>
     </div>
