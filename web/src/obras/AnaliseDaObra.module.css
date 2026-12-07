@@ -1,5 +1,7 @@
+/* Uma coluna que não cresce com o conteúdo mais largo: o que não cabe rola dentro da sua folha. */
 .analise {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 

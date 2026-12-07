@@ -136,29 +136,32 @@ export function CurvaS({
         ))}
       </svg>
 
-      <table className={estilos.tabela}>
-        <caption className="somente-leitor">Curva S, valores acumulados por mês</caption>
-        <thead>
-          <tr>
-            <th scope="col">Mês</th>
-            {geometria.series.map((serie) => (
-              <th key={serie.nome} scope="col" className="numero">
-                {RotulosDasSeries[serie.nome]}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {curva.map((ponto) => (
-            <tr key={ponto.mes}>
-              <th scope="row">{formatarMes(ponto.mes)}</th>
-              <td className="numero">{formatarMoeda(ponto.valorPlanejado)}</td>
-              <td className="numero">{formatarMoeda(ponto.valorAgregado)}</td>
-              <td className="numero">{formatarMoeda(ponto.custoReal)}</td>
+      {/* Os números rolam dentro da folha, no celular, sem alargar a página. */}
+      <div className={estilos.rolagem}>
+        <table className={estilos.tabela}>
+          <caption className="somente-leitor">Curva S, valores acumulados por mês</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mês</th>
+              {geometria.series.map((serie) => (
+                <th key={serie.nome} scope="col" className="numero">
+                  {RotulosDasSeries[serie.nome]}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {curva.map((ponto) => (
+              <tr key={ponto.mes}>
+                <th scope="row">{formatarMes(ponto.mes)}</th>
+                <td className="numero">{formatarMoeda(ponto.valorPlanejado)}</td>
+                <td className="numero">{formatarMoeda(ponto.valorAgregado)}</td>
+                <td className="numero">{formatarMoeda(ponto.custoReal)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

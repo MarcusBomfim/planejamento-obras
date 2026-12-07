@@ -1,10 +1,18 @@
 import { useId } from 'react';
 import type { Esquemas } from '../api/cliente';
+import { useTelaEstreita } from '../comum/telaEstreita';
 import { formatarDiaDaObra, type ParametrosDaProgramacao } from './calendario';
 import { montarGantt, type Escala } from './geometriaDoGantt';
 import estilos from './Gantt.module.css';
 
 const Tamanho: Escala = { larguraDoDia: 14, alturaDaLinha: 32, esquerda: 270, topo: 46, direita: 16 };
+
+/**
+ * No celular, a coluna dos nomes levaria quase a tela toda: fica só o código,
+ * e as barras ganham o espaço. O nome de cada atividade está na tabela logo
+ * abaixo do desenho, e no título da barra.
+ */
+const TamanhoNoCelular: Escala = { ...Tamanho, esquerda: 64 };
 
 const meio = Tamanho.alturaDaLinha / 2;
 
@@ -34,7 +42,14 @@ export function Gantt({
   readonly hoje: string;
 }) {
   const id = useId();
-  const gantt = montarGantt(programacao, dependencias, parametros, Tamanho, hoje);
+  const estreita = useTelaEstreita();
+  const gantt = montarGantt(
+    programacao,
+    dependencias,
+    parametros,
+    estreita ? TamanhoNoCelular : Tamanho,
+    hoje,
+  );
   const seta = `${id}-seta`;
   const hachura = `${id}-hachura`;
 
@@ -155,9 +170,11 @@ export function Gantt({
               <text x={16} y={linha.y + meio} className={estilos.codigo}>
                 {linha.codigo}
               </text>
-              <text x={64} y={linha.y + meio} className={estilos.descricao}>
-                {encurtar(linha.descricao, 27)}
-              </text>
+              {!estreita && (
+                <text x={64} y={linha.y + meio} className={estilos.descricao}>
+                  {encurtar(linha.descricao, 27)}
+                </text>
+              )}
 
               {linha.folga && (
                 <rect

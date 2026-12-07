@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { abrir } from '../testes/abrir';
 import { cronogramaDoReadme, cronogramasDoReadme, programacaoDoReadme } from '../testes/exemplosDoCronograma';
 import { servidor } from '../testes/servidor';
@@ -25,6 +25,10 @@ function responder() {
 }
 
 describe('o cronograma', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   test('programa com o calendário do endereço e mostra o Gantt, o resumo e a tabela', async () => {
     const pedidos = responder();
     abrir(`/cronogramas/${id}?inicio=2026-10-05&feriados=2026-10-12,2026-11-02`);
@@ -46,6 +50,31 @@ describe('o cronograma', () => {
       'qui. 26/11sex. 11/12ter. 01/12qua. 16/1233—',
     );
     expect(within(tabela).getByRole('row', { name: /^ENT/ })).toHaveTextContent('marco');
+  });
+
+  test('no celular, o desenho mostra só o código, e o nome fica na tabela', async () => {
+    const tela = (estreita: boolean) => ({
+      matches: estreita,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    });
+    responder();
+
+    vi.stubGlobal('matchMedia', () => tela(false));
+    const { unmount } = abrir(`/cronogramas/${id}?inicio=2026-10-05`);
+    const nomesNoDesenho = (figura: HTMLElement) =>
+      [...figura.querySelectorAll('svg text')].map((texto) => texto.textContent);
+    expect(nomesNoDesenho(await screen.findByRole('figure', { name: /^Gantt/ }))).toEqual(
+      expect.arrayContaining(['MOB', 'Mobilização do canteiro']),
+    );
+    unmount();
+
+    vi.stubGlobal('matchMedia', () => tela(true));
+    abrir(`/cronogramas/${id}?inicio=2026-10-05`);
+    const noCelular = nomesNoDesenho(await screen.findByRole('figure', { name: /^Gantt/ }));
+    expect(noCelular).toContain('MOB');
+    expect(noCelular).not.toContain('Mobilização do canteiro');
+    expect(screen.getByRole('row', { name: /^MOB — Mobilização do canteiro/ })).toBeInTheDocument();
   });
 
   test('mudar o calendário muda o endereço e programa de novo', async () => {

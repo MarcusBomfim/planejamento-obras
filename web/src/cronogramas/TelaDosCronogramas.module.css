@@ -22,10 +22,6 @@
   border-top: 1px solid var(--risco);
 }
 
-.lista li:hover {
-  background: var(--papel-2);
-}
-
 .dados {
   display: grid;
   flex: 1;
@@ -57,10 +53,6 @@
   outline-offset: -2px;
 }
 
-.lista li:hover .link {
-  text-decoration: underline;
-}
-
 .versao {
   color: var(--lapis);
   font-size: 0.8125rem;
@@ -71,8 +63,19 @@
   color: var(--lapis);
 }
 
-.lista li:hover .seta {
-  color: var(--grafite);
+/* O realce de passar o mouse só onde há mouse: no celular, ele ficaria preso depois do toque. */
+@media (hover: hover) {
+  .lista li:hover {
+    background: var(--papel-2);
+  }
+
+  .lista li:hover .link {
+    text-decoration: underline;
+  }
+
+  .lista li:hover .seta {
+    color: var(--grafite);
+  }
 }
 
 .vazio {

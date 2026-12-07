@@ -8,8 +8,16 @@
   padding-inline: 1.25rem;
 }
 
-.obra:hover {
-  background: color-mix(in srgb, var(--papel-2) 70%, transparent);
+/* O realce de passar o mouse só onde há mouse: no celular, ele ficaria preso depois do toque. */
+@media (hover: hover) {
+  .obra:hover {
+    background: color-mix(in srgb, var(--papel-2) 70%, transparent);
+  }
+
+  .link:hover {
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
+  }
 }
 
 .identificacao,
@@ -27,11 +35,6 @@
 
 .link {
   text-decoration: none;
-}
-
-.link:hover {
-  text-decoration: underline;
-  text-decoration-color: currentcolor;
 }
 
 /* A linha inteira clicável, sem que o link leve a linha toda como nome. */

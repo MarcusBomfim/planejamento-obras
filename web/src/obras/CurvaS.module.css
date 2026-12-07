@@ -133,8 +133,12 @@
   --cor-da-serie: var(--real);
 }
 
-.tabela {
+.rolagem {
   margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.tabela {
   font-size: 0.875rem;
 }
 
